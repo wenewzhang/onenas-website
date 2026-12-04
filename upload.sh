@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-REMOTE_HOST="154.17.21.121"
+REMOTE_HOST="${WEBHOST}"
 REMOTE_DIR="/home/onenas/"
 
 echo "正在同步文件到 ${REMOTE_HOST}:${REMOTE_DIR} ..."
