@@ -48,6 +48,7 @@ plugins:
             5分钟快速安装OneNAS: 5-Minute Quick Install OneNAS
             存储管理: Storage Management
             如何创建镜像RAID1: How to Create a RAID1 Mirror
+            如何导入TrueNAS ZFS数据集!: How to Import a TrueNAS ZFS Dataset!
       reconfigure_material: true
       reconfigure_search: true
 
@@ -66,6 +67,7 @@ nav:
     - 5分钟快速安装OneNAS: quick-start/index.md
   - 存储管理:
     - 如何创建镜像RAID1: raid1/index.md
+    - 如何导入TrueNAS ZFS数据集!: truenas-import/index.md
 
 markdown_extensions:
   - admonition
