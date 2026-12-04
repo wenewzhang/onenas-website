@@ -12,6 +12,8 @@
 | sysconfig | https://github.com/wenewzhang/sysconfig |
 | ttyd | https://github.com/wenewzhang/ttyd |
 | onenas-installer | https://github.com/wenewzhang/onenas-installer |
+| rsync-server | https://github.com/wenewzhang/rsync-server |
+| rsync-client | https://github.com/wenewzhang/rsync-client |
 
 ## OneNAS 介绍
 
