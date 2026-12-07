@@ -11,7 +11,7 @@ OneNAS uses a simple permission management model with only two kinds of permissi
 1. Connect the ZFS disks to the OneNAS system.
 
 2. There are two ways to import:
-   ![Import](../../images/storage/import-zfs.webp)
+   ![Import](../images/storage/import-zfs.webp)
 
 ### Import (Standard Import)
 
@@ -51,8 +51,8 @@ chmod: changing permissions of 'Photos': Operation not permitted
 
 In the web UI, follow the steps below:
 
-![Advanced dataset settings](../../images/storage/dataset-adv.webp)
-![Changing the dataset ACL mode](../../images/storage/dataset-acl.webp)
+![Advanced dataset settings](../images/storage/dataset-adv.webp)
+![Changing the dataset ACL mode](../images/storage/dataset-acl.webp)
 
 Alternatively, run the following commands in the terminal:
 

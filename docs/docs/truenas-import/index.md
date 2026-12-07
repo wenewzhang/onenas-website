@@ -10,7 +10,7 @@ OneNAS 采用的是简单的权限管理方式, 权限对象有"拥有者" 与"�
 1. 将ZFS硬盘接入OneNAS系统
 
 2. 导入有两种方式,
-   ![导入](../../images/storage/import-zfs.webp)
+   ![导入](../images/storage/import-zfs.webp)
 
 
 ### 导入（普通导入）
@@ -45,8 +45,8 @@ chmod: changing permissions of 'Photos': Operation not permitted
 
 ## 解决办法
 在webui按下面的步骤来操作
-![数据集的高级设置](../../images/storage/dataset-adv.webp)
-![修改数据集的ACL模式](../../images/storage/dataset-acl.webp)
+![数据集的高级设置](../images/storage/dataset-adv.webp)
+![修改数据集的ACL模式](../images/storage/dataset-acl.webp)
 
 或者, 在终端里用如下命令来操作:
 ```
