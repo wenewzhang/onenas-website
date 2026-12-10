@@ -50,6 +50,7 @@ plugins:
             如何创建镜像RAID1: How to Create a RAID1 Mirror
             如何导入TrueNAS ZFS数据集!: How to Import a TrueNAS ZFS Dataset!
             从安卓导入照片视频到ZFS数据集: Import Android Photos & Videos into a ZFS Dataset
+            用 OneNAS + Rsync 让吃灰旧电脑同步主 NAS 的相册视频: Give a Ten-Year-Old Laptop a New Life with OneNAS + Rsync
       reconfigure_material: true
       reconfigure_search: true
 
@@ -70,6 +71,7 @@ nav:
     - 如何创建镜像RAID1: raid1/index.md
     - 如何导入TrueNAS ZFS数据集!: truenas-import/index.md
     - 从安卓导入照片视频到ZFS数据集: android-ftp-to-zfs-samba/index.md
+    - 用 OneNAS + Rsync 让吃灰旧电脑同步主 NAS 的相册视频: old-laptop-rsync/index.md
 
 markdown_extensions:
   - admonition
