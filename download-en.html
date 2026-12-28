@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download OneNAS ISO - Open Source Network Storage System</title>
+    <meta name="description" content="Download the OneNAS ISO image (x64), with the latest version, file size and SHA256 checksum">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- To publish a new ISO, edit iso-release.js only (shared by both download pages) -->
+    <script src="iso-release.js"></script>
+</head>
+<body class="font-sans antialiased text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-900 transition-colors duration-300 pt-16">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-700 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-hdd text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">
+                        OneNAS
+                    </span>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index-en.html#features" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition">Features</a>
+                    <a href="index-en.html#compare" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition">Compare</a>
+                    <a href="download-en.html" class="text-primary-600 dark:text-primary-400 font-medium">Download</a>
+                    <a href="index-en.html#docs" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition">Docs</a>
+                    <a href="index-en.html#community" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition">Community</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="relative" id="lang-menu-container">
+                        <button onclick="toggleLangMenu()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition flex items-center gap-1 text-gray-600 dark:text-gray-300">
+                            <i class="fas fa-globe"></i>
+                            <span class="text-sm font-medium hidden sm:inline">English</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 mt-2 w-32 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
+                            <a href="download.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">中文</a>
+                            <a href="download-en.html" class="block px-4 py-2 text-sm text-primary-600 dark:text-primary-400 font-medium bg-primary-50 dark:bg-primary-900/20">English</a>
+                        </div>
+                    </div>
+                    <button onclick="toggleDark()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                        <i class="fas fa-moon dark:hidden text-gray-600"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+                    <a href="index-en.html" class="hidden md:inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition shadow-lg shadow-primary-600/30">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Home
+                    </a>
+                </div>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                    <i class="fas fa-bars text-gray-600 dark:text-gray-300"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="index-en.html#features" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Features</a>
+                <a href="index-en.html#compare" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Compare</a>
+                <a href="download-en.html" class="block px-3 py-2 rounded-md text-base font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20">Download</a>
+                <a href="index-en.html#docs" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Docs</a>
+                <a href="index-en.html#community" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">Community</a>
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-2 mt-2">
+                    <div class="px-3 py-2 text-sm text-gray-500 dark:text-gray-400">Language</div>
+                    <a href="download.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800">中文</a>
+                    <a href="download-en.html" class="block px-3 py-2 rounded-md text-base font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20">English</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">Download OneNAS</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400">
+                Get the latest ISO image for physical machines and virtual machines (x64)
+            </p>
+        </div>
+
+        <!-- Main download card -->
+        <div class="p-8 md:p-10 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-xl">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="flex items-center gap-5">
+                    <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center shrink-0 backdrop-blur">
+                        <i class="fas fa-compact-disc text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold">ISO Image (x64)</h2>
+                        <p id="iso-version" class="text-primary-100 text-sm mt-1">OneNAS-zuti261201</p>
+                    </div>
+                </div>
+                <a id="iso-download" href="onenas/OneNAS-SCALE-zuti261201.iso"
+                   class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-primary-600 font-semibold rounded-xl hover:bg-gray-100 transition shadow-lg">
+                    <i class="fas fa-download"></i> Download ISO (x64)
+                </a>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/20 grid sm:grid-cols-3 gap-4 text-sm">
+                <div>
+                    <div class="text-primary-200 text-xs mb-1">Filename</div>
+                    <div id="iso-file" class="font-mono break-all">OneNAS-SCALE-zuti261201.iso</div>
+                </div>
+                <div>
+                    <div class="text-primary-200 text-xs mb-1">Size</div>
+                    <div id="iso-size">1.1 GB</div>
+                </div>
+                <div>
+                    <div class="text-primary-200 text-xs mb-1">Release Date</div>
+                    <div id="iso-date">2026-12-01</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checksum & mirror -->
+        <div class="mt-8 grid md:grid-cols-1 gap-6">
+            <div class="p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">
+                    <i class="fas fa-shield-halved text-primary-600 mr-2"></i>Checksum &amp; Mirror
+                </h3>
+                <div id="sha256-block" class="hidden mb-4">
+                    <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">SHA256</div>
+                    <code id="iso-sha256" class="block bg-gray-100 dark:bg-gray-900 rounded-lg p-3 font-mono text-xs break-all text-gray-800 dark:text-gray-300"></code>
+                </div>
+                <a id="iso-github" href="https://github.com/wenewzhang/onenas-website/releases" target="_blank"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 font-medium rounded-lg transition">
+                    <i class="fab fa-github"></i> GitHub Releases Mirror
+                </a>
+            </div>
+        </div>
+
+        <!-- Installation hint -->
+        <div class="mt-8 p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-3">
+                <i class="fas fa-terminal text-primary-600 mr-2"></i>Linux Bootable USB
+            </h3>
+            <div class="bg-gray-100 dark:bg-gray-900 rounded-lg p-4 font-mono text-xs text-left overflow-x-auto">
+                <code id="iso-dd" class="text-gray-800 dark:text-gray-300">sudo dd if=OneNAS-SCALE-zuti261201.iso of=/dev/sdb bs=4M status=progress oflag=sync</code>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-3">
+                Make sure <code class="font-mono">/dev/sdb</code> is your target USB drive. This will erase all data on it.
+            </p>
+            <a href="docs/site/en/quick-start/" class="inline-flex items-center gap-2 mt-4 text-primary-600 dark:text-primary-400 hover:underline font-medium">
+                <i class="fas fa-book"></i> Installation Guide
+            </a>
+        </div>
+
+        <div class="mt-10 text-center">
+            <a href="index-en.html" class="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 font-medium transition">
+                <i class="fas fa-arrow-left mr-1"></i> Back to Home
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            OneNAS - Open Source Network Storage System
+        </div>
+    </footer>
+
+    <script>
+        // Render page content from ISO_RELEASE
+        (function () {
+            const r = ISO_RELEASE;
+            document.getElementById('iso-download').href = 'onenas/' + r.file;
+            document.getElementById('iso-version').textContent = r.version;
+            document.getElementById('iso-file').textContent = r.file;
+            document.getElementById('iso-size').textContent = r.size;
+            document.getElementById('iso-date').textContent = r.date;
+            document.getElementById('iso-dd').textContent =
+                'sudo dd if=' + r.file + ' of=/dev/sdb bs=4M status=progress oflag=sync';
+            document.getElementById('iso-github').href = r.github;
+            if (r.sha256) {
+                document.getElementById('iso-sha256').textContent = r.sha256;
+                document.getElementById('sha256-block').classList.remove('hidden');
+            }
+        })();
+
+        function toggleDark() {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        function toggleLangMenu() {
+            document.getElementById('lang-menu').classList.toggle('hidden');
+        }
+        document.addEventListener('click', function (event) {
+            const container = document.getElementById('lang-menu-container');
+            const menu = document.getElementById('lang-menu');
+            if (container && !container.contains(event.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
